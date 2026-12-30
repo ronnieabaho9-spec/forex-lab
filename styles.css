@@ -1,0 +1,170 @@
+:root {
+  --bg: #070b14;
+  --surface: #0f172a;
+  --surface-2: #17233c;
+  --border: #2a3d63;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --buy: #16a34a;
+  --sell: #dc2626;
+  --wait: #eab308;
+  --accent: #2563eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Roboto, sans-serif;
+}
+
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+h1 { margin: 0; font-size: 1.4rem; }
+.sub { margin: 3px 0 0; color: var(--muted); font-size: 0.84rem; }
+
+.tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.controls {
+  display: grid;
+  gap: 12px;
+}
+
+.pair-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pair-btn {
+  min-height: 56px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.pair-btn.active {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  outline: 2px solid rgba(37, 99, 235, 0.4);
+}
+
+.analyse-btn {
+  min-height: 64px;
+  border-radius: 16px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.analyse-btn:disabled {
+  opacity: 0.6;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.decision-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.decision {
+  font-size: 1.45rem;
+  font-weight: 900;
+  padding: 6px 16px;
+  border-radius: 12px;
+}
+
+.decision.buy { background: rgba(22, 163, 74, 0.22); color: #4ade80; }
+.decision.sell { background: rgba(220, 38, 38, 0.22); color: #f87171; }
+.decision.wait { background: rgba(234, 179, 8, 0.22); color: #fde047; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px;
+  display: grid;
+  gap: 4px;
+}
+
+.metric.full {
+  grid-column: 1 / -1;
+}
+
+.metric span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.metric strong {
+  font-size: 1.05rem;
+  word-break: break-word;
+}
+
+.block h2 {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.block ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  line-height: 1.4;
+}
+
+.block p {
+  margin: 0;
+  line-height: 1.45;
+}
