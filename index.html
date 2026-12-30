@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forex Lab — Advice Only</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <h1>Forex Lab</h1>
+        <p class="sub">Advice only · No real-money trading</p>
+      </div>
+      <span class="tag">D1 · H1 · M15</span>
+    </header>
+
+    <section class="controls">
+      <div class="pair-row" role="group" aria-label="Currency pair">
+        <button type="button" class="pair-btn active" data-pair="EUR/USD">EUR/USD</button>
+        <button type="button" class="pair-btn" data-pair="GBP/USD">GBP/USD</button>
+      </div>
+
+      <button id="analyseBtn" class="analyse-btn" type="button">Analyse</button>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <div class="decision-row">
+        <span class="label" id="activePairLabel">EUR/USD Decision</span>
+        <strong id="decisionVal" class="decision wait">WAIT</strong>
+      </div>
+
+      <div class="grid">
+        <div class="metric"><span>Price</span><strong id="priceVal">—</strong></div>
+        <div class="metric"><span>Time</span><strong id="timeVal">—</strong></div>
+        <div class="metric"><span>Stop-Loss</span><strong id="slVal">—</strong></div>
+        <div class="metric"><span>Take-Profit</span><strong id="tpVal">—</strong></div>
+        <div class="metric full"><span>Reward-to-Risk</span><strong id="rrVal">—</strong></div>
+      </div>
+
+      <div class="block">
+        <h2>Reasons</h2>
+        <ul id="reasonsList">
+          <li>Select EUR/USD or GBP/USD and tap Analyse.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>What Would Cancel This Idea</h2>
+        <p id="cancelVal">—</p>
+      </div>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
