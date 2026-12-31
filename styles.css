@@ -1,0 +1,217 @@
+:root {
+  --bg: #070b14;
+  --surface: #0f172a;
+  --surface-2: #17233c;
+  --border: #2a3d63;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --buy: #16a34a;
+  --sell: #dc2626;
+  --wait: #eab308;
+  --accent: #2563eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Roboto, sans-serif;
+}
+
+.app {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+h1 { margin: 0; font-size: 1.35rem; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: 0.8rem; }
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.live-pill.on {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.45);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.controls {
+  display: grid;
+  gap: 10px;
+}
+
+.pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.pair-btn, .mode-btn {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.mode-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mode-btn {
+  font-size: 0.82rem;
+  min-height: 42px;
+}
+
+.pair-btn.active, .mode-btn.active {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+}
+
+.analyse-btn {
+  min-height: 56px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.analyse-btn:disabled { opacity: 0.6; }
+
+.chart-card, .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tick-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.sma-legend {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.chart-box {
+  width: 100%;
+  height: 270px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #070b14;
+}
+
+.decision-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tf-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tf-chip {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.tf-chip.bull { color: #4ade80; border-color: rgba(74, 222, 128, 0.4); }
+.tf-chip.bear { color: #f87171; border-color: rgba(248, 113, 113, 0.4); }
+
+.decision {
+  font-size: 1.35rem;
+  font-weight: 900;
+  padding: 6px 14px;
+  border-radius: 12px;
+}
+
+.decision.buy { background: rgba(22, 163, 74, 0.22); color: #4ade80; }
+.decision.sell { background: rgba(220, 38, 38, 0.22); color: #f87171; }
+.decision.wait { background: rgba(234, 179, 8, 0.22); color: #fde047; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  display: grid;
+  gap: 3px;
+}
+
+.metric span { color: var(--muted); font-size: 0.74rem; }
+.metric strong { font-size: 0.98rem; word-break: break-word; }
+
+.block h2 { margin: 0 0 6px; font-size: 0.88rem; color: var(--muted); }
+.block ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; line-height: 1.4; font-size: 0.92rem; }
+.block p { margin: 0; line-height: 1.45; font-size: 0.92rem; }
