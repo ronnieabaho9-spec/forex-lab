@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forex Lab — Live Swing & Intraday</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <h1>Forex Lab</h1>
+        <p class="sub">Advice only · Demo / Paper risk discipline</p>
+      </div>
+      <button id="liveToggleBtn" class="live-pill on" type="button" aria-pressed="true">
+        <span class="dot"></span> Live ON
+      </button>
+    </header>
+
+    <section class="controls">
+      <div class="pair-grid" role="group" aria-label="Currency pair">
+        <button type="button" class="pair-btn active" data-pair="EUR/USD">EUR/USD</button>
+        <button type="button" class="pair-btn" data-pair="GBP/USD">GBP/USD</button>
+        <button type="button" class="pair-btn" data-pair="USD/JPY">USD/JPY</button>
+        <button type="button" class="pair-btn" data-pair="XAU/USD">XAU/USD</button>
+      </div>
+
+      <div class="mode-row" role="group" aria-label="Trading style">
+        <button type="button" class="mode-btn active" data-mode="swing">Swing (D1·H4·H1)</button>
+        <button type="button" class="mode-btn" data-mode="intraday">Intraday (D1·H1·M15)</button>
+      </div>
+
+      <button id="analyseBtn" class="analyse-btn" type="button">Analyse Live Market</button>
+    </section>
+
+    <section class="chart-card">
+      <div class="chart-head">
+        <div>
+          <strong id="chartTitle">EUR/USD · 1H Candles</strong>
+          <span id="liveTickStatus" class="tick-sub">Waiting for analysis...</span>
+        </div>
+        <span class="sma-legend">— 20 SMA</span>
+      </div>
+      <div id="chartContainer" class="chart-box"></div>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <div class="decision-row">
+        <div>
+          <span class="label" id="activePairLabel">EUR/USD Swing Verdict</span>
+          <div id="tfStrip" class="tf-strip"></div>
+        </div>
+        <strong id="decisionVal" class="decision wait">WAIT</strong>
+      </div>
+
+      <div class="grid">
+        <div class="metric"><span>Live Price</span><strong id="priceVal">—</strong></div>
+        <div class="metric"><span>Candle Time</span><strong id="timeVal">—</strong></div>
+        <div class="metric"><span>Stop-Loss</span><strong id="slVal">—</strong></div>
+        <div class="metric"><span>Take-Profit</span><strong id="tpVal">—</strong></div>
+        <div class="metric"><span>Reward : Risk</span><strong id="rrVal">—</strong></div>
+        <div class="metric"><span>ATR (14)</span><strong id="atrVal">—</strong></div>
+      </div>
+
+      <div class="block">
+        <h2>Market Read & Setup Reasons</h2>
+        <ul id="reasonsList">
+          <li>Select a pair and mode, then tap Analyse Live Market.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>Invalidation / When to Cancel</h2>
+        <p id="cancelVal">—</p>
+      </div>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
